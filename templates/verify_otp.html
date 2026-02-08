@@ -1,0 +1,145 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Enter OTP - Shopping Kart</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            height: 100vh;
+        }
+
+        .left-panel {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            padding: 60px;
+            text-align: center;
+        }
+
+
+        .right-panel {
+            width: 50%;
+            background: linear-gradient(135deg, #6f42c1, #5b2c92);
+            background-image: url("{% static 'images/otp-bg.png' %}");
+            background-size: cover;
+            background-position: center;
+            border-top-left-radius: 40px;
+            border-bottom-left-radius: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: #fff;
+            padding: 60px;
+        }
+
+        h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+
+        .otp-inputs {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .otp-inputs input {
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            text-align: center;
+            border-radius: 12px;
+            border: 2px solid #dee2e6;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .otp-inputs input:focus {
+            border-color: #6f42c1;
+        }
+
+        .btn-primary {
+            margin-top: 30px;
+            padding: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            border-radius: 10px;
+        }
+
+        .resend {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .resend a {
+            color: #6f42c1;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+
+            .left-panel,
+            .right-panel {
+                width: 100%;
+                padding: 40px 20px;
+                border-radius: 0;
+            }
+
+            body {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="left-panel">
+        <h2>Enter code</h2>
+        <p>We sent a code to <strong>{{ request.session.reset_email }}</strong></p>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} mt-2">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'verify_otp' %}" style="width: 100%; max-width: 400px;">
+
+            {% csrf_token %}
+            <div class="otp-inputs">
+                <input type="text" name="otp1" maxlength="1" required>
+                <input type="text" name="otp2" maxlength="1" required>
+                <input type="text" name="otp3" maxlength="1" required>
+                <input type="text" name="otp4" maxlength="1" required>
+                <input type="text" name="otp5" maxlength="1" required>
+                <input type="text" name="otp6" maxlength="1" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Verify Code</button>
+            <div class="resend">Didn't get a code? <a href="{% url 'forgot_password' %}">Click to resend</a></div>
+        </form>
+    </div>
+
+    <div class="right-panel">
+        <h2>🔒 Secure Verification</h2>
+        <p>Protecting your account with a one-time passcode.</p>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main %}
+<style>
+  /* Container with some background */
+  body {
+  margin: 0;
+  padding: 0;
+  background: url("{% static 'images/login.jpg' %}") no-repeat center center;
+  background-size: cover;         /* 🔁 fills the screen, may crop a bit */
+  background-attachment: fixed;   /* optional: makes background stay fixed on scroll */
+  background-repeat: no-repeat;
+  background-position: center;
+  min-height: 100vh;              /* ensure body fills full screen height */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+.login-container {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* ❌ Removed background image */
+    
+    height: 700px;
+    width: 100%;
+    min-height: 120vh;
+    padding: 40px 0;
+}
+
+
+
+
+  .login-box {
+    background: white;
+    border-radius: 15px;
+    padding: 30px 25px;
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+    max-width: 380px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative image shape in the corner */
+  .login-box::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 120px;
+    height: 120px;
+    background: url("{% static 'images/login-decor.png' %}") no-repeat center/cover;
+    opacity: 0.15;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .login-title {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 28px;
+  }
+
+  .welcome-text {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 14px;
+    color: #666;
+  }
+
+  label.form-label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #444;
+  }
+
+  input.form-control {
+    border-radius: 8px;
+    border: 1.8px solid #ddd;
+    padding: 10px 15px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+  }
+
+  input.form-control:focus {
+    border-color: #ff3e6c;
+    outline: none;
+    box-shadow: 0 0 8px rgba(255, 62, 108, 0.4);
+  }
+
+  .btn-login {
+    width: 100%;
+    background-color: #ff3e6c;
+    color: white;
+    font-weight: 700;
+    padding: 12px 0;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn-login:hover {
+    background-color: #e63561;
+  }
+
+  .login-box a {
+    color: #ff3e6c;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .login-box a:hover {
+    text-decoration: underline;
+  }
+
+  .text-end {
+    margin-bottom: 15px;
+  }
+
+  .mt-3.text-center {
+    font-size: 14px;
+    color: #444;
+  }
+</style>
+
+<div class="container login-container">
+  <div class="login-box shadow">
+
+    {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <form method="POST" novalidate>
+      {% csrf_token %}
+      <h3 class="login-title">User Login</h3>
+      <p class="welcome-text">Welcome back! Please enter your login details.</p>
+
+      <div class="mb-3">
+        <label for="username" class="form-label">User Name</label>
+        <input type="text" name="uname" class="form-control" id="username" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" name="upass" class="form-control" id="password" required>
+      </div>
+
+      <div class="mb-3 text-end">
+        <a href="{% url 'forgot_password' %}">Forgot Password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-login">Login</button>
+
+      <div class="mt-3 text-center">
+        New user? <a href="/register/">Register here</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
